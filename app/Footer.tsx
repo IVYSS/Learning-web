@@ -2,8 +2,6 @@
 
 import { footerMockData } from "@/src/lib/api/mockDataHomepage";
 import { TfiLocationPinIcon } from "@/src/components/icons/icon";
-import Image from "next/image";
-import { redirect, RedirectType } from "next/navigation";
 
 export function Footer() {
   return (
@@ -53,31 +51,6 @@ export function Footer() {
             </div>
           );
         })}
-      </div>
-
-      <div className="flex gap-2 px-10 py-5">
-        <div
-          className="flex gap-2 h-[30px] justify-center items-center pt-[10px] pl-[20px] cursor-pointer"
-          onClick={() => {
-            console.log("to official-apps-2");
-            redirect("", RedirectType.replace);
-          }}
-        >
-          <Image
-            about=""
-            width={100}
-            height={24}
-            alt="Google play"
-            src={"/appstore.png"}
-          />
-          <Image
-            about=""
-            width={100}
-            height={24}
-            alt="Google play"
-            src={"/googleplay.png"}
-          />
-        </div>
       </div>
 
       <div className="px-[80px] py-[56px] py-2 flex w-full justify-between items-center">
