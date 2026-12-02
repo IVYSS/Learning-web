@@ -1,6 +1,7 @@
 "use client";
 
 import { reasonOptions } from "@/src/lib/contactData";
+import Link from "next/link";
 import { useState } from "react";
 
 export function ContactForm() {
@@ -83,9 +84,9 @@ export function ContactForm() {
 
       <p className="text-sm text-gray-600">
         To contribute, please see the{" "}
-        <a href="#" className="text-green-600 hover:underline">
+        <Link href="#" className="text-green-600 hover:underline">
           contribute page
-        </a>
+        </Link>
       </p>
     </div>
   );

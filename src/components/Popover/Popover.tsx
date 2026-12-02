@@ -87,14 +87,13 @@ export default function Popover({ label = "Tools" }: PopoverInterface) {
           <div className="w-[28%] border-r border-neutral-800 px-7 py-6">
             <ul className="space-y-2.5">
               {leftLinks.map((item, id) => (
-                <li key={id}>
-                  <Link
-                    href={item.href}
-                    className="block text-[15px] text-neutral-400 transition-colors hover:text-white"
-                  >
-                    {item.name}
-                  </Link>
-                </li>
+                <Link
+                  key={id}
+                  href={item.href}
+                  className="block text-[15px] text-neutral-400 transition-colors hover:text-white"
+                >
+                  {item.name}
+                </Link>
               ))}
             </ul>
           </div>
@@ -102,15 +101,14 @@ export default function Popover({ label = "Tools" }: PopoverInterface) {
           <div className="flex w-[72%] flex-col">
             <div className="border-b border-neutral-800 px-8 py-6">
               <ul className="space-y-2.5">
-                {rightLinks.map((item) => (
-                  <li key={item.name}>
-                    <Link
-                      href={item.href}
-                      className="block text-[15px] text-neutral-400 transition-colors hover:text-white"
-                    >
-                      {item.name}
-                    </Link>
-                  </li>
+                {rightLinks.map((item, id) => (
+                  <Link
+                    key={id}
+                    href={item.href}
+                    className="block text-[15px] text-neutral-400 transition-colors hover:text-white"
+                  >
+                    {item.name}
+                  </Link>
                 ))}
               </ul>
             </div>
