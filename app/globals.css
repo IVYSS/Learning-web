@@ -43,6 +43,12 @@
   --color-red: #f65039;
   --color-red-2: #f1270b;
 
+  /* yellow */
+  --color-yellow: #f5a623;
+  --color-yellow-2: #f19c1a;
+  --color-yellow-3: #fffce1;
+  --color-yellow-4: #ff8709;
+
   /* blue */
   --color-blue: #418bf9;
   --color-blue-2: #1583ed;
@@ -56,6 +62,9 @@
   /* purple */
   --color-purple: #a77dff;
   --color-purple-2: #5b2188;
+
+  /* pink  */
+  --color-pink: #fec5fb;
 
   /* gradient */
   --color-gradient-1: linear-gradient(90.56deg, #a77dff 0.41%, #5b2188 99.06%);
