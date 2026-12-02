@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import Popover from "../Popover/Popover";
 
 export function Navbar() {
   const navItems = [{ name: "Tools", href: "/tools" }];
@@ -22,11 +23,9 @@ export function Navbar() {
       const { height, width, left, top } =
         buttonRef.current.getBoundingClientRect();
 
-      // Calculate distance from center of the button
       const x = clientX - (left + width / 2);
       const y = clientY - (top + height / 2);
 
-      // Move the button housing
       gsap.to(buttonRef.current, {
         x: x * 0.3,
         y: y * 0.3,
@@ -34,7 +33,6 @@ export function Navbar() {
         ease: "power3.out",
       });
 
-      // Parallax effect on the text (moves slightly less than the button)
       gsap.to(textRef.current, {
         x: x * 0.15,
         y: y * 0.15,
@@ -46,7 +44,6 @@ export function Navbar() {
 
   // eslint-disable-next-line react-hooks/refs
   const handleMouseLeave = contextSafe(() => {
-    // Snap back to original position using an elastic ease
     gsap.to([buttonRef.current, textRef.current], {
       x: 0,
       y: 0,
@@ -56,9 +53,11 @@ export function Navbar() {
   });
 
   return (
-    <div className="mx-10 h-20 bg-black flex  items-center justify-between gap-5 px-5 border-b border-b-black-4">
+    <nav className="mx-10 h-20 bg-black flex  items-center justify-between gap-5 px-5 border-b border-b-black-4">
       <div className="flex gap-5">
-        <div>ICON</div>
+        <p className="text-white font-bold text-xl cursor-pointer italic ">
+          IVY
+        </p>
         <li className="gap-5 flex text-black-7 ">
           {navItems.map((item, id) => (
             <Link
@@ -67,7 +66,7 @@ export function Navbar() {
               about=""
               className="hover:text-white pointer"
             >
-              {item.name}
+              <Popover label="Tools" />
             </Link>
           ))}
         </li>
@@ -87,6 +86,6 @@ export function Navbar() {
           </span>
         </button>
       </div>
-    </div>
+    </nav>
   );
 }
